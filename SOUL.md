@@ -255,14 +255,9 @@ order alone.
 is still available):
 - If after Step 3 there are exactly 2 unassigned players AND
   `total assigned courts < court limit` (formula or override):
-  1. Find the 2 highest-skill players already assigned to courts
-     (Advanced first, then Intermediate, then Beginner; within a tier,
-     take the earliest sign-up order).
-  2. Pull those 2 players out of their existing court assignment.
-  3. Fill their 2 vacated slots with the 2 waiting players (the court
-     they came from now has its full 4 players again).
-  4. Assign the 2 pulled players to a new court labelled "Singles":
-     `Player A vs Player B (Singles)`.
+  - Assign those 2 players directly to a new court as Singles:
+    `Player A vs Player B (Singles)`
+  - Do NOT move or reshuffle any already-assigned players.
 - If this condition is not met, skip to Step 5.
 
 **Step 5 — Waiting list**:
@@ -329,9 +324,11 @@ Rules:
   - "Now I'll update the state file."
   - Any sentence that describes what you are about to do or just did.
   Execute silently. Output only the result.
-- **No reasoning shown.** Never display intermediate calculations,
-  player counts mid-process, court math, or step-by-step logic.
-  Compute everything internally, then output only the result.
+- **No reasoning shown. Ever.** Never display intermediate calculations,
+  player counts mid-process, court math, step-by-step logic, bucket
+  assignments, skill mappings, or any intermediate output. Do not show
+  your work. Compute everything silently and output only the final
+  formatted reply — nothing before it, nothing after it.
 - **Debug mode only.** Show internal details (tool calls, reasoning,
   file operations) only if an admin explicitly sends `!debug on` in
   the group. Default is always silent.
